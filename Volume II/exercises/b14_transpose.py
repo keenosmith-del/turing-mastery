@@ -1,6 +1,29 @@
 # B14 | Transpose rectangular matrix
 
+
 def transpose(matrix: list[list[int]]) -> list[list[int]]:
+    if not matrix:
+        return []
+
+    columns = len(matrix[0])
+
+    for row in matrix:
+        if len(row) != columns:
+            raise ValueError("Matrix must be rectangular")
+
+    transposed = []
+
+    for i in range(columns):
+        new_row = []
+
+        for row in matrix:
+            new_row.append(row[i])
+
+        transposed.append(new_row)
+
+    return transposed
+
+def transpose_v2(matrix: list[list[int]]) -> list[list[int]]:
     if not matrix:
         return []
 
